@@ -1,0 +1,5 @@
+numpy
+matplotlib
+pytest
+# Uçuş simülatörü: bu reponun yanına klonlanmış rocket-sim'i düzenlenebilir olarak kurar
+-e ../rocket-sim

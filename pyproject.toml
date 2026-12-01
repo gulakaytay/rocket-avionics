@@ -1,0 +1,13 @@
+[project]
+name = "avionics"
+version = "0.1.0"
+description = "Rocket flight computer: simulated sensors, Kalman filter and apogee detection"
+requires-python = ">=3.11"
+dependencies = ["numpy", "matplotlib", "rocketsim"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
