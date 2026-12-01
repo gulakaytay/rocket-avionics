@@ -89,3 +89,15 @@ def test_without_mach_gate_velocity_estimate_is_corrupted(setup):
     near_mach = (log.times > 4.5) & (log.times < 6.5)
     assert np.abs(ungated.velocity - truth_vel)[near_mach].max() > 20
     assert np.abs(gated_est.velocity - truth_vel)[near_mach].max() < 5
+
+
+def test_filter_is_consistent_about_its_own_uncertainty(flight):
+    # Filtre kendi belirsizliğini doğru biliyorsa hata zamanın yalnızca ~%5'inde ±2σ dışına çıkar.
+    # (Önceki okumayı tek başına kullanan sürüm kalkışta kaymayı yanlış öğreniyor ve Mach kilidi
+    # sırasında bandın çok dışına çıkıyordu.)
+    for seed in range(5):
+        log = sample(flight, SensorConfig(seed=seed))
+        est = run_filter(log)
+        truth = np.interp(log.times, flight.times, flight.velocities)
+        outside = np.abs(est.velocity - truth) > 2 * est.velocity_std
+        assert outside.mean() < 0.10, f"tohum {seed}"

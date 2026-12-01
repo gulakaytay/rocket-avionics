@@ -49,3 +49,6 @@ Simülatörle ilgili terimler (RASP, ISA, RK4, Mach, Cd…) için: [rocket-sim/d
 | **Gözlemlenebilirlik** | observability | Doğrudan ölçülmeyen bir şeyi dolaylı olarak çıkarabilmek. Hiçbir sensör hızı ya da kaymayı ölçmüyor ama filtre ikisini de buluyor. |
 | **Mach kilidi** | Mach lockout / gating | Tahmini hız yüksekken barometreyi yok sayıp sadece ivmeölçerle devam etmek. |
 | **Joseph biçimi** | Joseph form | P'yi güncellemenin sayısal olarak kararlı yolu; yuvarlama hatalarında bile P'nin geçerli kalmasını sağlar. |
+| **Filtre tutarlılığı** | filter consistency | Filtrenin "ne kadar emin olduğu" (P) ile gerçek hatasının uyuşması. Tutarlı bir filtrede gerçek hata zamanın yalnızca ~%5'inde ±2σ dışına çıkar. Tutarsız (fazla emin) bir filtre yanlış tahminine inat eder. |
+| **Monte Carlo** | Monte Carlo method | Bir sistemi rastgelelik içeren çok sayıda denemeyle çalıştırıp sonuçların dağılımına bakmak. Adını Monaco'daki kumarhaneden alır. Bizde: 100 farklı uçuş. |
+| **Dağılım analizi** | dispersion analysis | Roketin parametrelerini (Cd, kütle) üretim farklarını temsil edecek şekilde rastgele değiştirerek tasarımın bu farklara dayanıklılığını test etmek. |

@@ -100,7 +100,10 @@ def run_filter(log: SensorLog, config: KalmanConfig = KalmanConfig()) -> FilterR
 
     for i in range(n):
         if i > 0:
-            kf.predict(log.accel[i - 1])
+            # Adım boyunca ivme: başındaki ve sonundaki okumaların ortalaması (yamuk kuralı).
+            # Yalnızca öncekini kullanmak, ivmenin hızla değiştiği kalkış anında hız tahmininde
+            # gecikme yaratır; filtre bu açığı yanlışlıkla ivmeölçer kaymasına bağlar.
+            kf.predict((log.accel[i - 1] + log.accel[i]) / 2)
         used[i] = kf.update(log.baro_altitude[i])
         out[i] = (*kf.x, np.sqrt(kf.P[0, 0]), np.sqrt(kf.P[1, 1]))
 
