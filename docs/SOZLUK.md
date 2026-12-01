@@ -20,3 +20,21 @@ Simülatörle ilgili terimler (RASP, ISA, RK4, Mach, Cd…) için: [rocket-sim/d
 | **Naif algoritma** | naive algorithm | En basit, ilk akla gelen yöntem. Bizde: "barometre bir öncekinden düşükse tepedeyiz." Gürültü yüzünden 1. saniyede yanılıyor. |
 | **Kalman filtresi** | Kalman filter (Rudolf Kálmán, 1960) | Gürültülü ölçümlerden gerçek durumu tahmin eden algoritma. Her an: tahmin et → ölç → hangisine daha çok güveniyorsan ona yakın harmanla. |
 | **Sensör füzyonu** | sensor fusion | Farklı sensörlerin güçlü yanlarını birleştirmek (barometre kaymaz + ivmeölçer hızlı tepki verir). |
+
+## Kalman filtresinin parçaları
+
+| Terim | Simge | Anlamı |
+|---|---|---|
+| **Durum vektörü** | x | Filtrenin tahmin ettiği sayılar. Bizde: [irtifa, hız, ivmeölçer kayması]. |
+| **Kovaryans (belirsizlik)** | P | Filtrenin tahminlerinden ne kadar emin olduğu. Köşegendeki değerlerin karekökü "±ne kadar" belirsizlik demek. |
+| **Tahmin adımı** | predict | İvmeölçerle fizik kurallarına göre bir adım ileri gitmek. Belirsizlik büyür. |
+| **Düzeltme adımı** | update | Barometre okumasıyla tahmini düzeltmek. Belirsizlik küçülür. |
+| **İnovasyon (sürpriz)** | innovation | Ölçüm − tahmin. Barometrenin "beklediğimden ne kadar farklı" söylediği. |
+| **Kalman kazancı** | K | İnovasyonun ne kadarının tahmine yansıyacağı: "Kime ne kadar güveneyim?" Tahmin belirsizse büyük, ölçüm gürültülüyse küçük. |
+| **Süreç gürültüsü** | Q | Tahmin adımının eklediği belirsizlik (ivmeölçer gürültüsü, kaymanın değişebilmesi). |
+| **Ölçüm gürültüsü** | R | Barometrenin ne kadar gürültülü olduğu (veri sayfasından: 1,5 m). |
+| **Durum geçiş matrisi** | F | "Bir adım sonra durum ne olur?" kuralının matris hâli (h' = h + v·dt…). |
+| **Ölçüm matrisi** | H | Sensörün durumun hangi parçasını ölçtüğü. Barometre sadece irtifayı ölçer: [1, 0, 0]. |
+| **Gözlemlenebilirlik** | observability | Doğrudan ölçülmeyen bir şeyi dolaylı olarak çıkarabilmek. Hiçbir sensör hızı ya da kaymayı ölçmüyor ama filtre ikisini de buluyor. |
+| **Mach kilidi** | Mach lockout / gating | Tahmini hız yüksekken barometreyi yok sayıp sadece ivmeölçerle devam etmek. |
+| **Joseph biçimi** | Joseph form | P'yi güncellemenin sayısal olarak kararlı yolu; yuvarlama hatalarında bile P'nin geçerli kalmasını sağlar. |
