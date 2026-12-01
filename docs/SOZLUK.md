@@ -21,6 +21,17 @@ Simülatörle ilgili terimler (RASP, ISA, RK4, Mach, Cd…) için: [rocket-sim/d
 | **Kalman filtresi** | Kalman filter (Rudolf Kálmán, 1960) | Gürültülü ölçümlerden gerçek durumu tahmin eden algoritma. Her an: tahmin et → ölç → hangisine daha çok güveniyorsan ona yakın harmanla. |
 | **Sensör füzyonu** | sensor fusion | Farklı sensörlerin güçlü yanlarını birleştirmek (barometre kaymaz + ivmeölçer hızlı tepki verir). |
 
+## Karar mantığı
+
+| Terim | İngilizcesi | Anlamı |
+|---|---|---|
+| **Durum makinesi** | state machine | Sistemin belirli durumlarda bulunduğu ve yalnızca tanımlı koşullarla bir durumdan diğerine geçtiği yapı. Bizde: rampada → motor yanıyor → süzülüyor → sürüklenme paraşütü → ana paraşüt. |
+| **Güvenlik kilidi** | lockout / inhibit | Belirli bir durumda bir eylemi tamamen yasaklamak (ör. motor yanarken paraşüt açılamaz). |
+| **Ardışık doğrulama** | debounce | Tek bir okumaya değil, koşulun art arda birkaç okuma boyunca sürmesine güvenmek. Gürültüden kaynaklı yanlış kararları önler. |
+| **Yedek zamanlayıcı** | backup timer | Sensörler bozulursa diye, kalkıştan belirli bir süre sonra paraşütü yine de açan son güvenlik ağı. |
+| **Açık döngü** | open-loop | Bizim değerlendirme kurulumumuz: uçuş bilgisayarı karar verir ama simülasyondaki roket bu karara göre değil, kendi ideal mantığına göre paraşüt açar. Kapalı döngüde simülasyon, uçuş bilgisayarının kararını dinlerdi. |
+| **Hissedilen ivme ile yanma sonu** | | Motor yanarken ivmeölçer pozitif okur; itki sürüklemenin altına inince negatife döner. Uçuş bilgisayarı motorun bittiğini buradan anlar. |
+
 ## Kalman filtresinin parçaları
 
 | Terim | Simge | Anlamı |
